@@ -1,0 +1,11 @@
+{
+  "name": "kanban-flow",
+  "version": "1.1.0",
+  "description": "KanbanFlow — quản lý công việc Kanban kéo thả, không cần backend",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
