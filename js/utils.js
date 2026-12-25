@@ -41,12 +41,12 @@ export function nextId(tasks) {
   return tasks.reduce((m, t) => Math.max(m, t.id || 0), 0) + 1;
 }
 
-export function computeStats(tasks) {
+export function computeStats(tasks, today = new Date()) {
   const total = tasks.length;
   const done = tasks.filter((t) => t.status === 'done').length;
   const inProgress = tasks.filter((t) => t.status === 'doing').length;
   const todo = tasks.filter((t) => t.status === 'todo').length;
-  const overdue = tasks.filter((t) => t.status !== 'done' && isOverdue(t.date)).length;
+  const overdue = tasks.filter((t) => t.status !== 'done' && isOverdue(t.date, today)).length;
   const progress = total ? Math.round((done / total) * 100) : 0;
   return { total, done, inProgress, todo, overdue, progress };
 }

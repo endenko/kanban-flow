@@ -33,16 +33,28 @@ test('nextId: returns max+1', () => {
 });
 
 test('computeStats: counts and progress', () => {
+  const today = new Date('2026-12-12T12:00:00');
   const tasks = [
     { status: 'done', date: '2026-12-01' },
     { status: 'doing', date: '2026-12-20' },
     { status: 'todo', date: '2026-12-01' },
   ];
-  const s = computeStats(tasks);
+  const s = computeStats(tasks, today);
   assert.equal(s.total, 3);
   assert.equal(s.done, 1);
-  assert.equal(s.overdue, 1); // todo + past date
+  assert.equal(s.overdue, 1); // todo + past date (doing has future date)
   assert.equal(s.progress, 33);
+});
+
+test('computeStats: progressive overdue with overdue in {doing,todo}', () => {
+  const today = new Date('2026-12-25T12:00:00');
+  const tasks = [
+    { status: 'doing', date: '2026-12-20' },
+    { status: 'todo', date: '2026-12-01' },
+    { status: 'done', date: '2026-12-01' },
+  ];
+  const s = computeStats(tasks, today);
+  assert.equal(s.overdue, 2); // doing + todo both past (done excluded)
 });
 
 test('filterTasks: query and priority', () => {
